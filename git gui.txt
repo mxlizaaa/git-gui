@@ -1,0 +1,26 @@
+#include <iostream>
+#include <iomanip>
+#include<Windows.h>
+using namespace std;
+int main()
+{
+	SetConsoleOutputCP(1251);
+	unsigned size;
+	int count = 0;
+	cout << "Введите размер массива:" << endl;
+	cin >> size;
+	int* m{ new int[size] };
+	for (int i{}; i < size; i++) {
+		m[i] = rand();
+		cout << m[i] << "   ";
+	}
+	cout << endl;
+	for (int i{}; i < size; i++) {
+		if (m[i] % 5 == 0) {
+			count++;
+		}
+	}
+	cout << "Количество элементов массива, кратных 5:" << count;
+	delete[] m;
+	return 0;
+}
